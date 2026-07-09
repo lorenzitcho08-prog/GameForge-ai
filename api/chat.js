@@ -49,7 +49,7 @@ Responda sempre em português do Brasil, de forma direta e técnica.`;
     if (!response.ok) {
       const errText = await response.text();
       console.error('Erro da API Anthropic:', errText);
-      return res.status(502).json({ error: 'Erro ao falar com a IA. Tenta de novo em instantes.' });
+      return res.status(502).json({ error: 'Erro da API: ' + errText.slice(0, 300) });
     }
 
     const data = await response.json();
