@@ -228,7 +228,7 @@ function App(){
       }
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
     } catch (err) {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Deu erro ao falar com a forja. Tenta de novo em alguns segundos." }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "Deu erro ao falar com a forja: " + err.message }]);
     } finally {
       setLoading(false);
     }
